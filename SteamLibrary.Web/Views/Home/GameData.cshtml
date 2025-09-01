@@ -1,0 +1,43 @@
+﻿@model GameDataViewModel
+
+@{
+    ViewData["Title"] = "Game List";
+}
+
+<div class="container mt-4">
+    @* Genre Dropdown *@
+    <form id="genreFilterForm" class="mb-3">
+        <select id="genreDropdown" name="genre"
+                class="form-select bg-secondary text-light w-auto"
+                style="min-width: 180px; border-radius: 0.5rem;">
+            <option value="">All Genres</option>
+            @foreach (var genre in Model.Genres)
+            {
+                <option value="@genre">@genre</option>
+            }
+        </select>
+    </form>
+</div>
+
+@* Game list container *@
+<div id="gameListContainer">
+    @await Html.PartialAsync("_GameListPartial", Model.Games)
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("#genreDropdown").change(function () {
+                var selectedGenre = $(this).val();
+                $.ajax({
+                    url: '/Home/FilterByGenre',
+                    type: 'GET',
+                    data: { genre: selectedGenre },
+                    success: function (result) {
+                        $("#gameListContainer").html(result);
+                    }
+                });
+            });
+        });
+    </script>
+}

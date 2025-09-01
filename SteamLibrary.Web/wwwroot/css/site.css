@@ -1,0 +1,113 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    background-image: url('/images/colored_body_top.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+    padding-top: 100px;
+    padding-bottom: 60px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f0f0f0;
+}
+
+.container {
+    width: 100%;
+    max-width: 2400px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.navbar .custom-link {
+    color: #aaa;
+    transition: color 0.2s ease-in-out;
+}
+
+    .navbar .custom-link:hover {
+        color: #fff;
+    }
+
+/* Game grid responsive layout */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 1.5rem;
+}
+
+/* Card styles */
+.card {
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .card:hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+
+.card-body {
+    font-size: 0.9rem;
+    padding: 0.75rem;
+    background-image: url('/Images/background_spotlight.jpg');
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.game-img {
+    width: 100%;
+    height: auto; /* keep aspect ratio */
+    object-fit: contain; /* no cropping */
+    display: block;
+    margin: 0 auto;
+    background-color: #111; /* looks nice if image has transparency */
+}
+
+/* Stronger custom shadow */
+.shadow-custom {
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+    .shadow-custom:hover {
+        transform: scale(1.03);
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.8);
+    }
+
+.card-body h3 {
+    text-align: center;
+    margin-bottom: 8px; /* optional spacing */
+    font-size: 1.5rem; /* can adjust */
+}
+
+.label-text {
+    opacity: 0.7; /* slightly faded */
+    font-size: 0.85rem; /* smaller */
+}
+
+.value-text {
+    color: #ffffff; /* pure white */
+    font-size: 0.85rem; /* slightly bigger */
+    font-weight: 500;
+}

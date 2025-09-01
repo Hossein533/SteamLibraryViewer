@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/SteamLibrary.Web.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top">
+            <div class="container-fluid justify-content-start">
+                <!-- Logo -->
+                <a class="navbar-brand" href="https://store.steampowered.com/">
+                    <img src="https://store.fastly.steamstatic.com/public/shared/images/header/logo_steam.svg?t=962016" width="176" height="44" alt="Steam Logo">
+                </a>
+
+                <!-- Links -->
+                <div class="navbar-nav ms-3">
+                    <a class="nav-link custom-link" asp-controller="Home" asp-action="GameForm">Home</a>
+                    <a class="nav-link custom-link" href="https://steamcommunity.com/my/">Profile</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="navbar navbar-expand-lg navbar-dark bg-dark mt-auto fixed-bottom">
+        <div class="container-fluid justify-content-center">
+            <span class="navbar-text text-light">
+                © 2025 SteamLibrary | Made by Hossein
+            </span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
